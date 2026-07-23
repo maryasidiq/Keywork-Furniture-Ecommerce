@@ -2,24 +2,43 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
 
     /**
      * Seed the application's database.
+     *
+     * Order matters: base tables first, then tables with foreign keys.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            // 1. Admin user
+            UserSeeder::class,
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            // 2. Base lookup tables (no foreign keys)
+            CategorySeeder::class,
+            MaterialSeeder::class,
+            ColorSeeder::class,
+
+            // 3. Products (depends on categories, materials, colors)
+            ProductSeeder::class,
+
+            // 4. Content tables
+            PortfolioSeeder::class,
+            ArticleSeeder::class,          // includes ArticleCategory & Tag seeders
+            TestimonialSeeder::class,
+            FaqSeeder::class,
+            TeamSeeder::class,
+            PartnerSeeder::class,
+            CertificateSeeder::class,
+            BannerSeeder::class,
+            PromoSeeder::class,
+
+            // 5. System
+            SettingSeeder::class,
         ]);
     }
 }
